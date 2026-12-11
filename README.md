@@ -49,8 +49,7 @@ El sistema estará disponible en tu navegador en: http://127.0.0.1:8000
 🔐 Credenciales de Acceso (Para probar el sistema)
 El sistema cuenta con dos roles. El archivo hotel.sql incluye los siguientes usuarios de prueba:
 
-Rol	Correo Electrónico	Contraseña
-Administrador	admin@hotel.com	12345678
+Rol	Correo Electrónico y Contraseña
 usuario: admin@hotel.com
 contraseña: admin123
 Nota: Si el usuario recepcionista no está en la base de datos, puedes crearlo rápidamente abriendo la terminal y ejecutando:
