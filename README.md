@@ -1,59 +1,61 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🏨 Sistema de Gestión Hotelera
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistema web completo desarrollado en **Laravel 11** para la administración operativa de un hotel. Permite gestionar reservas, registrar check-in/check-out, emitir comprobantes de pago (boletas) y llevar un control exacto de la caja chica (arqueos de caja).
 
-## About Laravel
+## 🚀 Requisitos previos
+Antes de instalar, asegúrate de tener instalado en tu computadora:
+*   PHP 8.2 o superior
+*   Composer
+*   Node.js y NPM
+*   Servidor local (XAMPP, WAMP o Laragon) con MySQL o MariaDB
+*   Git
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🛠️ Instalación y Configuración (Paso a paso)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Sigue estos pasos para ejecutar el proyecto en tu máquina local:
 
-## Learning Laravel
+**1. Clonar el repositorio e instalar dependencias de PHP:**
+```bash
+git clone https://github.com/deisylisbethpilapuma-eng/gestion-hotelera.git
+cd gestion-hotelera
+composer install
+2. Configurar el archivo de entorno (.env):
+Copia el archivo de ejemplo y genera la clave de la aplicación:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+cp .env.example .env
+php artisan key:generate
+(Abre el archivo .env que se creó y configura tus credenciales de MySQL: DB_DATABASE=hotel, DB_USERNAME=root, DB_PASSWORD=)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+3. Importar la Base de Datos:
 
-## Laravel Sponsors
+Abre phpMyAdmin y crea una base de datos llamada exactamente hotel (con cotejamiento utf8mb4_unicode_ci).
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Importa el archivo hotel.sql que se encuentra en la raíz de este proyecto. Esto creará todas las tablas y cargará los datos de prueba.
 
-### Premium Partners
+4. Instalar dependencias de Frontend y compilar:
+npm install
+npm run dev
+(Deja esta terminal abierta ejecutando los estilos. Si estás en producción usa npm run build)
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+5. Iniciar el servidor local:
+Abre otra terminal y ejecuta:
 
-## Contributing
+bash
+php artisan serve
+El sistema estará disponible en tu navegador en: http://127.0.0.1:8000
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+🔐 Credenciales de Acceso (Para probar el sistema)
+El sistema cuenta con dos roles. El archivo hotel.sql incluye los siguientes usuarios de prueba:
 
-## Code of Conduct
+Rol	Correo Electrónico	Contraseña
+Administrador	admin@hotel.com	12345678
+usuario: admin@hotel.com
+contraseña: admin123
+Nota: Si el usuario recepcionista no está en la base de datos, puedes crearlo rápidamente abriendo la terminal y ejecutando:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+bash
+php artisan tinker
+\App\Models\User::create(['name' => 'Administrador', 'email' => 'admin@hotel.com', 'password' => bcrypt('admin123'), 'role' => 'administrador']);
+exit
